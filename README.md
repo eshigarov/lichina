@@ -1,5 +1,7 @@
 # Lichina
 
+[English](README.md) | [Русский](README.ru.md)
+
 **Reversible pseudonymization gateway for external LLMs.**
 Your prompts leave the building without the data.
 
