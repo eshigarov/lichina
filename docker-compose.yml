@@ -2,7 +2,7 @@ services:
   lichina:
     build: .
     ports:
-      - "8787:8787"
+      - "${LICHINA_PORT:-18787}:8787"
     environment:
       LICHINA_UPSTREAM_URL: http://mock-upstream:8080/v1
       LICHINA_UPSTREAM_KEY: sk-mock

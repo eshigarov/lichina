@@ -40,3 +40,29 @@ DLP блокирует, но не даёт работать. Нужен слой
 - Postgres, K8s, HA, мультитенантность.
 - ГОСТ TLS, TEE, сертификация ФСТЭК.
 - Формат-сохраняющее шифрование (FPE) чисел — только режим «маска», не FPE.
+
+## Статус: Converged (2026-12-08)
+
+Проверено фактами, а не «должно работать»:
+
+| AC | Доказательство |
+|---|---|
+| AC1 | `tests/test_roundtrip.py::test_no_plaintext_upstream`; docker smoke: upstream echo содержит `PER_QHQ6WUVA, ИНН INN_XSIXK356` |
+| AC2 | `test_roundtrip_restores`; smoke: «Петров Иван Сергеевич, ИНН 7707083893» |
+| AC3 | `tests/test_streaming.py` (2 теста: сплит токена, отсутствие `CRD_` в выводе) |
+| AC4 | `scripts/eval_corpus.py` → recall=1.000 precision=1.000, tp=264 fn=0 fp=0, RESULT: PASS |
+| AC5 | `tests/test_vault.py::test_consistency_and_isolation` |
+| AC6 | `tests/test_auth.py::test_proof_mode`; smoke proof-mode блок |
+| AC7 | `test_auth_required`, `test_unknown_token`, `test_dossier_isolation` |
+| AC8 | `scripts/bench.py --n 200` → p50=1.96 мс, p95=2.18 мс, p99=2.21 мс (порог 150 мс) |
+| AC9 | `bash scripts/smoke.sh` → SMOKE PASS, EXIT_0 |
+| AC10 | `tests/test_redteam.py` — 20 параметризованных атак, 0 утечек |
+| AC11 | локально: ruff 0, mypy 0, pytest 33 passed; GitHub Actions — после первого пуша |
+| AC12 | `tests/test_logs.py::test_no_values_in_logs` |
+
+### Замечания
+
+- Все 43 теста зелёные, ruff и mypy чистые, docker e2e — SMOKE PASS.
+- AC8 измерен in-process (ASGI transport), без сетевой задержки до провайдера: это честная
+  оценка накладных расходов самого шлюза, а не полного времени ответа LLM.
+- CI на GitHub до пуша не запускался — статус станет известен после первого прогона.
