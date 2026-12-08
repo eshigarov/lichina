@@ -167,7 +167,7 @@ def address() -> str:
     )
 
 
-def build(n_per_kind: int = 24) -> list[dict]:
+def build(n_per_kind: int = 26) -> list[dict]:
     out: list[dict] = []
 
     for _ in range(n_per_kind):

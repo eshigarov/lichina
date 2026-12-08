@@ -50,7 +50,7 @@ DLP блокирует, но не даёт работать. Нужен слой
 | AC1 | `tests/test_roundtrip.py::test_no_plaintext_upstream`; docker smoke: upstream echo содержит `PER_QHQ6WUVA, ИНН INN_XSIXK356` |
 | AC2 | `test_roundtrip_restores`; smoke: «Петров Иван Сергеевич, ИНН 7707083893» |
 | AC3 | `tests/test_streaming.py` (2 теста: сплит токена, отсутствие `CRD_` в выводе) |
-| AC4 | `scripts/eval_corpus.py` → recall=1.000 precision=1.000, tp=264 fn=0 fp=0, RESULT: PASS |
+| AC4 | `scripts/eval_corpus.py` → recall=1.000 precision=1.000, tp=286 fn=0 fp=0, RESULT: PASS |
 | AC5 | `tests/test_vault.py::test_consistency_and_isolation` |
 | AC6 | `tests/test_auth.py::test_proof_mode`; smoke proof-mode блок |
 | AC7 | `test_auth_required`, `test_unknown_token`, `test_dossier_isolation` |
