@@ -54,13 +54,14 @@ def upstream_app() -> FastAPI:
     return app
 
 
-async def run(n: int) -> int:
+async def run(n: int, enable_ner: bool = False) -> int:
     cfg = Config(
         upstream_url="http://upstream/v1",
         upstream_api_key="sk-test",
         auth={"t": "d"},
         master_key_b64=generate_key(),
         db_path=str(Path(tempfile.mkdtemp()) / "v.db"),
+        enable_ner=enable_ner,
     )
     app = create_app(cfg, transport=httpx.ASGITransport(app=upstream_app()))
     prompt = make_prompt(2000)
@@ -90,7 +91,13 @@ async def run(n: int) -> int:
     p99 = samples[int(len(samples) * 0.99) - 1]
     print(
         json.dumps(
-            {"n": n, "p50_ms": round(p50, 2), "p95_ms": round(p95, 2), "p99_ms": round(p99, 2)},
+            {
+                "n": n,
+                "ner": enable_ner,
+                "p50_ms": round(p50, 2),
+                "p95_ms": round(p95, 2),
+                "p99_ms": round(p99, 2),
+            },
             ensure_ascii=False,
         )
     )
@@ -100,5 +107,6 @@ async def run(n: int) -> int:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--n", type=int, default=200)
+    parser.add_argument("--ner", action="store_true", help="enable the Natasha adapter")
     args = parser.parse_args()
-    raise SystemExit(asyncio.run(run(args.n)))
+    raise SystemExit(asyncio.run(run(args.n, args.ner)))

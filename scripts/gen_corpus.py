@@ -224,6 +224,45 @@ def build(n_per_kind: int = 26) -> list[dict]:
     for _ in range(n_per_kind):
         v = f"{random.randint(10, 99)} {random.randint(10, 99)} № {random.randint(100000, 999999)}"
         out.append({"text": f"Паспорт {v} выдан ОУФМС", "entities": [{"value": v, "kind": "PSP"}]})
+
+    # Hard cases: no fixed shape, rules alone cannot see them.
+    for _ in range(n_per_kind // 2):
+        f, m, last = person("m")
+        out.append(
+            {
+                "text": f"Вчера звонил {last} по поводу заявки",
+                "hard": True,
+                "entities": [{"value": last, "kind": "PER"}],
+            }
+        )
+    for _ in range(n_per_kind // 2):
+        f, m, last = person("f")
+        out.append(
+            {
+                "text": f"Менеджер {f} {last} подготовил отчёт",
+                "hard": True,
+                "entities": [{"value": f"{f} {last}", "kind": "PER"}],
+            }
+        )
+    for _ in range(n_per_kind // 2):
+        org = random.choice(ORGS)
+        out.append(
+            {
+                "text": f"Договор с {org} продлён",
+                "hard": True,
+                "entities": [{"value": org, "kind": "ORG"}],
+            }
+        )
+    # Negative controls: look like names, are not.
+    for _ in range(6):
+        out.append(
+            {
+                "text": f"Улица {random.choice(STREETS)}, дом {random.randint(1, 40)}",
+                "hard": True,
+                "entities": [],
+            }
+        )
+    out.append({"text": "Иван-чай растёт у реки", "hard": True, "entities": []})
     return out
 
 

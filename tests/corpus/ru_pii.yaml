@@ -1,5 +1,5 @@
 version: 1
-count: 208
+count: 254
 items:
 - text: 'Клиент Петров Олег Петрович, тел. +7 (946) 648-96-50, email: user121@mail.ru'
   entities:
@@ -1015,3 +1015,219 @@ items:
   entities:
   - value: 57 78 № 862949
     kind: PSP
+- text: Вчера звонил Морозов по поводу заявки
+  hard: true
+  entities:
+  - value: Морозов
+    kind: PER
+- text: Вчера звонил Фёдоров по поводу заявки
+  hard: true
+  entities:
+  - value: Фёдоров
+    kind: PER
+- text: Вчера звонил Морозов по поводу заявки
+  hard: true
+  entities:
+  - value: Морозов
+    kind: PER
+- text: Вчера звонил Фёдоров по поводу заявки
+  hard: true
+  entities:
+  - value: Фёдоров
+    kind: PER
+- text: Вчера звонил Петров по поводу заявки
+  hard: true
+  entities:
+  - value: Петров
+    kind: PER
+- text: Вчера звонил Лебедев по поводу заявки
+  hard: true
+  entities:
+  - value: Лебедев
+    kind: PER
+- text: Вчера звонил Смирнов по поводу заявки
+  hard: true
+  entities:
+  - value: Смирнов
+    kind: PER
+- text: Вчера звонил Петров по поводу заявки
+  hard: true
+  entities:
+  - value: Петров
+    kind: PER
+- text: Вчера звонил Морозов по поводу заявки
+  hard: true
+  entities:
+  - value: Морозов
+    kind: PER
+- text: Вчера звонил Фёдоров по поводу заявки
+  hard: true
+  entities:
+  - value: Фёдоров
+    kind: PER
+- text: Вчера звонил Морозов по поводу заявки
+  hard: true
+  entities:
+  - value: Морозов
+    kind: PER
+- text: Вчера звонил Смирнов по поводу заявки
+  hard: true
+  entities:
+  - value: Смирнов
+    kind: PER
+- text: Вчера звонил Попов по поводу заявки
+  hard: true
+  entities:
+  - value: Попов
+    kind: PER
+- text: Менеджер Ирина Морозова подготовил отчёт
+  hard: true
+  entities:
+  - value: Ирина Морозова
+    kind: PER
+- text: Менеджер Ольга Новикова подготовил отчёт
+  hard: true
+  entities:
+  - value: Ольга Новикова
+    kind: PER
+- text: Менеджер Вера Фёдорова подготовил отчёт
+  hard: true
+  entities:
+  - value: Вера Фёдорова
+    kind: PER
+- text: Менеджер Вера Петрова подготовил отчёт
+  hard: true
+  entities:
+  - value: Вера Петрова
+    kind: PER
+- text: Менеджер Светлана Соколова подготовил отчёт
+  hard: true
+  entities:
+  - value: Светлана Соколова
+    kind: PER
+- text: Менеджер Вера Волкова подготовил отчёт
+  hard: true
+  entities:
+  - value: Вера Волкова
+    kind: PER
+- text: Менеджер Мария Фёдорова подготовил отчёт
+  hard: true
+  entities:
+  - value: Мария Фёдорова
+    kind: PER
+- text: Менеджер Ирина Волкова подготовил отчёт
+  hard: true
+  entities:
+  - value: Ирина Волкова
+    kind: PER
+- text: Менеджер Елена Новикова подготовил отчёт
+  hard: true
+  entities:
+  - value: Елена Новикова
+    kind: PER
+- text: Менеджер Ольга Волкова подготовил отчёт
+  hard: true
+  entities:
+  - value: Ольга Волкова
+    kind: PER
+- text: Менеджер Светлана Кузнецова подготовил отчёт
+  hard: true
+  entities:
+  - value: Светлана Кузнецова
+    kind: PER
+- text: Менеджер Ольга Фёдорова подготовил отчёт
+  hard: true
+  entities:
+  - value: Ольга Фёдорова
+    kind: PER
+- text: Менеджер Мария Новикова подготовил отчёт
+  hard: true
+  entities:
+  - value: Мария Новикова
+    kind: PER
+- text: Договор с ПАО «Север» продлён
+  hard: true
+  entities:
+  - value: ПАО «Север»
+    kind: ORG
+- text: Договор с ООО «Гранит» продлён
+  hard: true
+  entities:
+  - value: ООО «Гранит»
+    kind: ORG
+- text: Договор с ООО «Ромашка» продлён
+  hard: true
+  entities:
+  - value: ООО «Ромашка»
+    kind: ORG
+- text: Договор с ПАО «Север» продлён
+  hard: true
+  entities:
+  - value: ПАО «Север»
+    kind: ORG
+- text: Договор с ПАО «Север» продлён
+  hard: true
+  entities:
+  - value: ПАО «Север»
+    kind: ORG
+- text: Договор с ООО «Ромашка» продлён
+  hard: true
+  entities:
+  - value: ООО «Ромашка»
+    kind: ORG
+- text: Договор с ООО «Гранит» продлён
+  hard: true
+  entities:
+  - value: ООО «Гранит»
+    kind: ORG
+- text: Договор с ООО «Ромашка» продлён
+  hard: true
+  entities:
+  - value: ООО «Ромашка»
+    kind: ORG
+- text: Договор с АО «Полюс» продлён
+  hard: true
+  entities:
+  - value: АО «Полюс»
+    kind: ORG
+- text: Договор с АО «Вектор» продлён
+  hard: true
+  entities:
+  - value: АО «Вектор»
+    kind: ORG
+- text: Договор с ПАО «Север» продлён
+  hard: true
+  entities:
+  - value: ПАО «Север»
+    kind: ORG
+- text: Договор с АО «Вектор» продлён
+  hard: true
+  entities:
+  - value: АО «Вектор»
+    kind: ORG
+- text: Договор с ПАО «Север» продлён
+  hard: true
+  entities:
+  - value: ПАО «Север»
+    kind: ORG
+- text: Улица Лесная, дом 33
+  hard: true
+  entities: []
+- text: Улица Садовая, дом 33
+  hard: true
+  entities: []
+- text: Улица Парковая, дом 25
+  hard: true
+  entities: []
+- text: Улица Лесная, дом 26
+  hard: true
+  entities: []
+- text: Улица Центральная, дом 1
+  hard: true
+  entities: []
+- text: Улица Зелёная, дом 23
+  hard: true
+  entities: []
+- text: Иван-чай растёт у реки
+  hard: true
+  entities: []

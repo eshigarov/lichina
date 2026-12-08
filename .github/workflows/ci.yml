@@ -43,3 +43,16 @@ jobs:
         with:
           python-version: "3.12"
       - run: bash scripts/smoke.sh
+
+  ner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev,ner]"
+      - run: python scripts/gen_corpus.py
+      - run: pytest -q -k ner
+      - name: Hard-subset quality gate
+        run: python scripts/eval_corpus.py --ner
