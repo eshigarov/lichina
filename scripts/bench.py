@@ -88,8 +88,12 @@ async def run(n: int) -> int:
     p50 = statistics.median(samples)
     p95 = samples[int(len(samples) * 0.95) - 1]
     p99 = samples[int(len(samples) * 0.99) - 1]
-    print(json.dumps({"n": n, "p50_ms": round(p50, 2), "p95_ms": round(p95, 2),
-                      "p99_ms": round(p99, 2)}, ensure_ascii=False))
+    print(
+        json.dumps(
+            {"n": n, "p50_ms": round(p50, 2), "p95_ms": round(p95, 2), "p99_ms": round(p99, 2)},
+            ensure_ascii=False,
+        )
+    )
     return 0 if p95 <= 150 else 1
 
 
