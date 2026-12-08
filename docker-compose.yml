@@ -1,0 +1,25 @@
+services:
+  lichina:
+    build: .
+    ports:
+      - "8787:8787"
+    environment:
+      LICHINA_UPSTREAM_URL: http://mock-upstream:8080/v1
+      LICHINA_UPSTREAM_KEY: sk-mock
+      LICHINA_AUTH: demo-token=demo-dossier
+      LICHINA_KEY: ${LICHINA_KEY:?set LICHINA_KEY, e.g. docker compose run --rm lichina lichina keygen}
+      LICHINA_DB: /data/vault.db
+      LICHINA_DICT: "Project Atlas|Northwind"
+    volumes:
+      - vault:/data
+    depends_on:
+      - mock-upstream
+
+  mock-upstream:
+    image: python:3.12-slim
+    command: ["python", "/app/mock_upstream.py"]
+    volumes:
+      - ./scripts:/app:ro
+
+volumes:
+  vault:
