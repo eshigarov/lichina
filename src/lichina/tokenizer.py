@@ -12,10 +12,11 @@ import base64
 import hashlib
 import hmac
 import re
+from collections.abc import Callable
 
 from .crypto import derive
 from .detectors.base import Finding
-from .vault import Vault
+from .vault import VaultBase
 
 _ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"
 TOKEN_RE = re.compile(
@@ -36,7 +37,7 @@ def normalize(value: str) -> str:
 
 
 class Tokenizer:
-    def __init__(self, master: bytes, vault: Vault, mode: str = "token") -> None:
+    def __init__(self, master: bytes, vault: VaultBase, mode: str = "token") -> None:
         self._key = derive(master, "lichina-token-v1")
         self.vault = vault
         self.mode = mode
@@ -46,19 +47,29 @@ class Tokenizer:
         digest = hmac.new(self._key, msg, hashlib.sha256).digest()
         return f"{kind}_{_b32(digest)}"
 
-    def tokenize_text(self, text: str, dossier: str, findings: list[Finding]) -> str:
+    def tokenize_text(
+        self,
+        text: str,
+        dossier: str,
+        findings: list[Finding],
+        mode_for: Callable[[str], str] | None = None,
+    ) -> str:
         if not findings:
             return text
         parts: list[str] = []
         cursor = 0
+        batch: list[tuple[str, str, str]] = []
         for f in findings:
             parts.append(text[cursor : f.start])
-            if self.mode == "mask":
+            mode = mode_for(f.kind) if mode_for is not None else self.mode
+            if mode == "mask":
                 parts.append(f.kind + "_" + _PLACEHOLDER * 8)
             else:
                 token = self.surrogate(dossier, f.kind, f.value)
-                self.vault.put(dossier, token, f.kind, f.value)
+                batch.append((token, f.kind, f.value))
                 parts.append(token)
             cursor = f.end
+        if batch:
+            self.vault.put_many(dossier, batch)
         parts.append(text[cursor:])
         return "".join(parts)

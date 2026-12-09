@@ -1,0 +1,17 @@
+Lichina is deployed as {{ include "lichina.fullname" . }}.
+
+Point an OpenAI-compatible client at:
+  http://{{ include "lichina.fullname" . }}.{{ .Release.Namespace }}:{{ .Values.service.port }}/v1
+
+{{- if not .Values.existingSecret }}
+
+A secret was generated. Read the bearer token with:
+  kubectl -n {{ .Release.Namespace }} get secret {{ include "lichina.fullname" . }} \
+    -o jsonpath='{.data.LICHINA_AUTH}' | base64 -d
+{{- end }}
+
+{{- if not .Values.vault.dsn }}
+
+WARNING: SQLite on an emptyDir. Data does not survive a pod restart and only
+one replica can run. Set vault.dsn for anything beyond a demo.
+{{- end }}

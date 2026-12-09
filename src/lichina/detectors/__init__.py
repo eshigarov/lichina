@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from .address import AddressDetector
 from .base import Detector, Finding, Pipeline, resolve
 from .dictionary import DictionaryDetector
 from .names import NameDetector
@@ -20,7 +21,7 @@ __all__ = [
 
 
 def build_pipeline(dictionary: list[str] | None = None, enable_ner: bool = False) -> Pipeline:
-    detectors: list[Detector] = [RegexDetector(), NameDetector()]
+    detectors: list[Detector] = [RegexDetector(), AddressDetector(), NameDetector()]
     if dictionary:
         detectors.append(DictionaryDetector(dictionary))
     if enable_ner:

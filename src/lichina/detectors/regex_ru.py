@@ -106,7 +106,4 @@ class RegexDetector:
             if _labelled(text, m.start(), "ZIP"):
                 out.append(_emit(text, m, "ZIP", 45))
 
-        for m in _ADDRESS.finditer(text):
-            out.append(_emit(text, m, "ADR", 60))
-
         return out

@@ -21,12 +21,21 @@ def main(argv: list[str] | None = None) -> int:
     serve.add_argument("--log-level", default="info")
 
     sub.add_parser("keygen", help="generate a LICHINA_KEY value")
+
+    review_cmd = sub.add_parser("review", help="label captured samples for detector quality")
+    review_cmd.add_argument("path", help="JSONL produced by LICHINA_CAPTURE")
     sub.add_parser("check", help="verify configuration")
 
     args = parser.parse_args(argv)
 
     if args.cmd == "keygen":
         print(generate_key())
+        return 0
+
+    if args.cmd == "review":
+        from .capture import review
+
+        review(args.path)
         return 0
 
     if args.cmd == "check":

@@ -8,7 +8,10 @@ WORKDIR /app
 
 COPY pyproject.toml README.md ./
 COPY src ./src
-RUN pip install --no-cache-dir .
+
+# EXTRAS lets the Postgres build install the driver without pulling NER models.
+ARG EXTRAS=""
+RUN pip install --no-cache-dir ".${EXTRAS}"
 
 RUN useradd --create-home --uid 10001 lichina \
     && mkdir -p /data && chown lichina:lichina /data

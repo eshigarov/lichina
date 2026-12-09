@@ -1,0 +1,50 @@
+# One replica by default: SQLite cannot be shared. Set replicaCount > 1 together
+# with vault.dsn (the chart refuses to render otherwise).
+replicaCount: 1
+
+image:
+  repository: ghcr.io/eshigarov/lichina
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+# Name of an existing secret with LICHINA_KEY (and optionally LICHINA_AUTH).
+# When empty, a secret is generated; see NOTES for how to read the token.
+existingSecret: ""
+
+upstream:
+  url: "https://api.openai.com/v1"
+  # Optional existing secret holding the provider API key.
+  existingSecret: ""
+  existingSecretKey: "upstream-api-key"
+
+admin:
+  # Separate token for /admin/* endpoints. Empty disables them (404).
+  token: ""
+
+vault:
+  # Postgres DSN, e.g. postgresql://user:pass@host:5432/lichina.
+  # Empty means SQLite on an emptyDir volume - only valid with one replica.
+  dsn: ""
+  sizeLimit: 1Gi
+
+# Inline policy.yaml. Mounted read-only and hot-reloaded by the gateway.
+policy: |
+  default:
+    mode: token
+
+service:
+  type: ClusterIP
+  port: 8787
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: "1"
+    memory: 512Mi
+
+serviceMonitor:
+  enabled: false
+  interval: 30s
+  additionalLabels: {}

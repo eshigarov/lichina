@@ -1,0 +1,6 @@
+{
+  "name": "lichina-extension",
+  "private": true,
+  "type": "module",
+  "description": "Test harness for the extension logic; the browser does not need this file."
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lichina</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <strong>Lichina</strong>
+      <span class="hint">маскируй до вставки</span>
+    </header>
+
+    <details id="settings">
+      <summary>Настройки</summary>
+      <label>Шлюз <input id="baseUrl" type="text" placeholder="http://127.0.0.1:8787" /></label>
+      <label>Токен <input id="token" type="password" placeholder="dev-token" /></label>
+      <label>Досье <input id="dossier" type="text" placeholder="по умолчанию из токена" /></label>
+      <button id="save" type="button">Сохранить</button>
+    </details>
+
+    <label class="block">
+      Текст
+      <textarea id="input" rows="5" placeholder="Вставьте сюда текст с персональными данными"></textarea>
+    </label>
+
+    <div class="row">
+      <button id="mask" type="button" class="primary">Замаскировать</button>
+      <button id="restore" type="button">Восстановить</button>
+      <button id="copy" type="button">Копировать</button>
+    </div>
+
+    <p id="status" role="status"></p>
+    <label class="block">
+      Результат
+      <textarea id="output" rows="5" placeholder="Здесь появится результат"></textarea>
+    </label>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

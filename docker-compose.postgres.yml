@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lichina}
+      POSTGRES_DB: lichina
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  lichina:
+    build:
+      context: .
+      args:
+        EXTRAS: "[postgres]"
+    environment:
+      LICHINA_DB: postgresql://postgres:${POSTGRES_PASSWORD:-lichina}@postgres:5432/lichina
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:

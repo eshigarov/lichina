@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Lichina — mask before you paste",
+  "version": "0.1.0",
+  "description": "Mask personal data with a local Lichina gateway before pasting it into a web chat.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Lichina"
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"]
+}

@@ -1,0 +1,101 @@
+{{- if and (not .Values.vault.dsn) (gt (int .Values.replicaCount) 1) }}
+{{- fail "vault.dsn is required when replicaCount > 1: SQLite cannot be shared" }}
+{{- end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "lichina.fullname" . }}
+  labels:
+    {{- include "lichina.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "lichina.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "lichina.selectorLabels" . | nindent 8 }}
+      annotations:
+        checksum/policy: {{ .Values.policy | sha256sum }}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001
+      containers:
+        - name: lichina
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 8787
+          env:
+            - name: LICHINA_UPSTREAM_URL
+              value: {{ .Values.upstream.url | quote }}
+            - name: LICHINA_POLICY
+              value: /etc/lichina/policy.yaml
+            {{- if .Values.vault.dsn }}
+            - name: LICHINA_DB
+              value: {{ .Values.vault.dsn | quote }}
+            {{- else }}
+            - name: LICHINA_DB
+              value: /data/vault.db
+            {{- end }}
+            {{- if .Values.admin.token }}
+            - name: LICHINA_ADMIN_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "lichina.fullname" . }}-admin
+                  key: token
+            {{- end }}
+            {{- if .Values.upstream.existingSecret }}
+            - name: LICHINA_UPSTREAM_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.upstream.existingSecret }}
+                  key: {{ .Values.upstream.existingSecretKey }}
+            {{- end }}
+          envFrom:
+            - secretRef:
+                name: {{ default (include "lichina.fullname" .) .Values.existingSecret }}
+          volumeMounts:
+            - name: policy
+              mountPath: /etc/lichina
+              readOnly: true
+            {{- if not .Values.vault.dsn }}
+            - name: data
+              mountPath: /data
+            {{- end }}
+            - name: tmp
+              mountPath: /tmp
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+      volumes:
+        - name: policy
+          configMap:
+            name: {{ include "lichina.fullname" . }}-policy
+        {{- if not .Values.vault.dsn }}
+        - name: data
+          emptyDir:
+            sizeLimit: {{ .Values.vault.sizeLimit }}
+        {{- end }}
+        - name: tmp
+          emptyDir: {}

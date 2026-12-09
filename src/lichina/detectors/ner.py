@@ -12,6 +12,7 @@ from .base import Finding
 _MAP = {"PER": "PER", "ORG": "ORG"}
 _LEGAL_FORM = ("ООО", "ОАО", "ЗАО", "ПАО", "АО", "ИП", "ГУП", "МУП", "НКО", "ФГУП")
 _ABBREV = __import__("re").compile(r"^[А-ЯЁ]{2,}$")
+_SALUTATION = {"уважаемый", "уважаемая", "уважаемые", "дорогой", "дорогая", "господин", "госпожа"}
 _ADDRESS_WORDS = {
     "улица",
     "ул",
@@ -43,7 +44,6 @@ class NerDetector:
             NewsEmbedding,
             NewsMorphTagger,
             NewsNERTagger,
-            NewsSyntaxParser,
             Segmenter,
         )
 
@@ -51,14 +51,13 @@ class NerDetector:
         self._segmenter = Segmenter()
         emb = NewsEmbedding()
         self._morph_tagger = NewsMorphTagger(emb)
-        self._syntax_parser = NewsSyntaxParser(emb)
         self._ner_tagger = NewsNERTagger(emb)
 
     def detect(self, text: str) -> list[Finding]:
         doc = self._Doc(text)
         doc.segment(self._segmenter)
         doc.tag_morph(self._morph_tagger)
-        doc.parse_syntax(self._syntax_parser)
+        # Syntax parsing is not needed for span extraction and costs ~2x.
         doc.tag_ner(self._ner_tagger)
         out: list[Finding] = []
         for span in doc.spans:
@@ -73,8 +72,37 @@ class NerDetector:
                 continue
             # Priority below the regex PER detector: a full "Фамилия Имя Отчество"
             # from rules must win over a shorter NER span.
-            out.append(Finding(span.start, span.stop, kind, span.text, priority=74))
-        return out
+            text = span.text
+            start = span.start
+            if kind == "PER":
+                head = text.split()[0]
+                if head.lower() in _SALUTATION and len(text.split()) > 1:
+                    start += len(head) + 1
+                    text = text[len(head) + 1 :]
+            out.append(Finding(start, span.stop, kind, text, priority=74))
+        return _merge_persons(text, out)
+
+
+def _merge_persons(source: str, findings: list[Finding]) -> list[Finding]:
+    """Glue adjacent PER spans: NER often splits "Афанасьева" and "Ольга"."""
+    persons = sorted((f for f in findings if f.kind == "PER"), key=lambda f: f.start)
+    others = [f for f in findings if f.kind != "PER"]
+    merged: list[Finding] = []
+    for f in persons:
+        prev_end = merged[-1].end if merged else -1
+        if (
+            merged
+            and f.start == prev_end + 1
+            and prev_end < len(source)
+            and source[prev_end] == " "
+        ):
+            prev = merged[-1]
+            merged[-1] = Finding(
+                prev.start, f.end, "PER", source[prev.start : f.end], prev.priority
+            )
+            continue
+        merged.append(f)
+    return others + merged
 
 
 def _looks_like_org(value: str) -> bool:

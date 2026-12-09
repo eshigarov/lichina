@@ -1,0 +1,14 @@
+apiVersion: v2
+name: lichina
+description: Reversible pseudonymization gateway for external LLMs
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+home: https://github.com/eshigarov/lichina
+sources:
+  - https://github.com/eshigarov/lichina
+keywords:
+  - pii
+  - privacy
+  - llm
+  - proxy

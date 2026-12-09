@@ -49,11 +49,40 @@ def spans(text: str, value: str) -> list[tuple[int, int]]:
         start = i + 1
 
 
+def _iou(a: tuple[int, int], b: tuple[int, int]) -> float:
+    inter = max(0, min(a[1], b[1]) - max(a[0], b[0]))
+    union = max(a[1], b[1]) - min(a[0], b[0])
+    return inter / union if union else 0.0
+
+
+def _match_overlap(
+    expected: set[tuple[int, int, str]], found: set[tuple[int, int, str]]
+) -> tuple[set, set]:
+    matched_e, matched_f = set(), set()
+    for e in expected:
+        best, best_iou = None, 0.0
+        for f in found:
+            if f[2] != e[2]:
+                continue
+            iou = _iou((e[0], e[1]), (f[0], f[1]))
+            if iou > best_iou:
+                best, best_iou = f, iou
+        if best is not None and best_iou >= 0.5:
+            matched_e.add(e)
+            matched_f.add(best)
+    return matched_e, matched_f
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--path", required=True)
     ap.add_argument("--ner", action="store_true")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument(
+        "--overlap",
+        action="store_true",
+        help="count a match when IoU >= 0.5 (masking reality, not span purity)",
+    )
     args = ap.parse_args()
 
     with open(args.path, encoding="utf-8") as fh:
@@ -84,10 +113,17 @@ def main() -> int:
                 continue
             used += 1
             found = {(f.start, f.end, f.kind) for f in pipeline.run(text) if f.kind in labelled}
-            for e in expected:
-                (tp if e in found else fn)[e[2]] += 1
-            for f in found - expected:
-                fp[f[2]] += 1
+            if args.overlap:
+                matched_expected, matched_found = _match_overlap(expected, found)
+                for e in expected:
+                    (tp if e in matched_expected else fn)[e[2]] += 1
+                for f in found - matched_found:
+                    fp[f[2]] += 1
+            else:
+                for e in expected:
+                    (tp if e in found else fn)[e[2]] += 1
+                for f in found - expected:
+                    fp[f[2]] += 1
 
     total_tp = total_fn = total_fp = 0
     print(f"{'kind':5} {'recall':>7} {'precision':>10} {'tp':>5} {'fn':>4} {'fp':>4}")

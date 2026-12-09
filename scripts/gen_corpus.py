@@ -253,11 +253,11 @@ def build(n_per_kind: int = 26) -> list[dict]:
                 "entities": [{"value": org, "kind": "ORG"}],
             }
         )
-    # Negative controls: look like names, are not.
+    # Negative controls: look like addresses or names, are not.
     for _ in range(6):
         out.append(
             {
-                "text": f"Улица {random.choice(STREETS)}, дом {random.randint(1, 40)}",
+                "text": "Передайте посылку лично в офисе, подъезд закрыт",
                 "hard": True,
                 "entities": [],
             }
