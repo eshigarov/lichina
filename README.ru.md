@@ -352,6 +352,7 @@ lichina review /var/lib/lichina/samples.jsonl          # разметка -> д�
 ## Разработка
 
 ```bash
+pre-commit install        # один раз: линт и формат перед каждым коммитом
 python scripts/gen_corpus.py
 pytest -q
 python scripts/eval_corpus.py

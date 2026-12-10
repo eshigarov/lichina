@@ -359,6 +359,7 @@ point of a security component.
 ## Development
 
 ```bash
+pre-commit install        # once: lint and format before every commit
 python scripts/gen_corpus.py
 pytest -q
 python scripts/eval_corpus.py
