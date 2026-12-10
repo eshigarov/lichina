@@ -6,7 +6,8 @@
 Your prompts leave the building without the data.
 
 ```
-your app ──▶ Lichina :8787 ──▶ OpenAI / Anthropic / OpenRouter / DeepSeek
+your app ──▶ Lichina :8787 ──▶ OpenAI-compatible upstream
+                                  OpenAI · DeepSeek · OpenRouter · vLLM · Ollama
               │
               ├─ detects RU PII (ИНН, СНИЛС, ОГРН, карты, паспорт, ФИО, адреса)
               ├─ replaces values with stable surrogates: PER_7K2M9QAT
@@ -23,6 +24,14 @@ data, answers normally, and you substitute the real values back on the way out.
 
 The model's answer quality stays the same because the surrogates preserve the
 entity type. The vault never leaves your infrastructure.
+
+Lichina speaks the **OpenAI chat format**, so anything OpenAI-compatible works by
+changing the base URL: OpenAI, DeepSeek, OpenRouter, vLLM, Ollama.
+
+Anthropic's native `/v1/messages` API is *not* OpenAI-compatible — different schema,
+different stream events — and is not proxied today. Reach Claude through OpenRouter,
+which normalises it, or add a translation adapter (not written yet, and we would
+rather say so than imply support that does not exist).
 
 ## Quick start
 
